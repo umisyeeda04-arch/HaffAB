@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Photo gallery of Haffriq Elliya bin Abdullah.">
+  <meta name="theme-color" content="#f1eee7">
+
+  <title>Gallery — Haffriq Elliya</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+
+  <style>
+    /* Gallery Image Click */
+    .gallery-card img {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-card img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Lightbox Background */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 99999;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.93);
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    /* Enlarged Image */
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      cursor: default;
+    }
+
+    /* Close Button */
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 45px;
+      cursor: pointer;
+      z-index: 100000;
+    }
+
+    .lightbox-close:hover {
+      color: #c9a96e;
+    }
+
+    @media (max-width: 600px) {
+      .lightbox {
+        padding: 15px;
+      }
+
+      .lightbox img {
+        max-width: 100%;
+        max-height: 80vh;
+      }
+
+      .lightbox-close {
+        top: 10px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+
+      <a class="brand" href="index.html" aria-label="Haffriq home">
+        HAFFRIQ<span>.</span>
+      </a>
+
+      <button class="menu-toggle" type="button"
+        aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="journey.html">Journey</a>
+        <a href="skills.html">Skills</a>
+        <a href="interests.html">Interest</a>
+        <a href="gallery.html" class="active" aria-current="page">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <button class="music-toggle" id="music-toggle" type="button"
+        aria-label="Play music" aria-pressed="false">
+        <span aria-hidden="true">▶</span>
+      </button>
+
+      <audio id="site-music" loop preload="metadata">
+        <source src="Song.MPEG" type="audio/mpeg">
+      </audio>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PHOTO GALLERY -->
+    <section class="section gallery-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="eyebrow">PHOTOGRAPHS</p>
+          <h2>My <span class="accent-text">memories.</span></h2>
+        </div>
+
+        <div class="gallery-grid">
+
+          <figure class="gallery-card gallery-tall">
+            <img src="Rugby4.JPEG" alt="Rugby activity" loading="lazy">
+            <figcaption>Rugby</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="Track.JPEG" alt="Track and field achievement" loading="lazy">
+            <figcaption>Track &amp; Field</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="Prs.JPEG" alt="Leadership activity" loading="lazy">
+            <figcaption>Leadership</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="University.JPEG" alt="University life" loading="lazy">
+            <figcaption>University Life</figcaption>
+          </figure>
+
+          <figure class="gallery-card gallery-wide">
+            <img src="gallery5.JPEG" alt="Memorable evening" loading="lazy">
+            <figcaption>Memorable Moments</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="gallery6.JPEG" alt="Join Festival kraf Borneo" loading="lazy">
+            <figcaption>Join Festival kraft Borneo</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="gallery7.JPEG" alt="Visit Sarawak Science Center" loading="lazy">
+            <figcaption>Visit Sarawak Science Center</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="gallery8.JPEG" alt="Picture with Umie" loading="lazy">
+            <figcaption>Picture with Umie</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="gallery9.JPEG" alt="INFORMS Bros" loading="lazy">
+            <figcaption>INFORMS Bros</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="gallery10.JPEG" alt="Last Day Internship" loading="lazy">
+            <figcaption>Last Day Internship</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="gallery11.JPEG" alt="Mirror Selfie" loading="lazy">
+            <figcaption>Mirror Selfie</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="gallery12.JPEG" alt="Dean List Event" loading="lazy">
+            <figcaption>Dean List Event</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="gallery13.JPEG" alt="" loading="lazy">
+            <figcaption>Running Therapy</figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO GALLERY -->
+    <section class="section gallery-videos"
+      aria-labelledby="gallery-videos-heading">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="eyebrow">MOTION</p>
+          <h2 id="gallery-videos-heading">
+            My <span class="accent-text">videos.</span>
+          </h2>
+        </div>
+
+        <div class="gallery-grid video-grid">
+
+          <figure class="gallery-card gallery-wide">
+            <video controls preload="metadata" poster="Thumbnail2.JPEG">
+              <source src="videohaff2.MP4" type="video/mp4">
+              Your browser does not support HTML video.
+            </video>
+            <figcaption>Random Video After class</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <video controls preload="metadata" poster="Thumbnail.JPEG">
+              <source src="videohaff.MP4" type="video/mp4">
+            </video>
+            <figcaption>Futsal Moments</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <video controls preload="metadata" poster="Thumbnail5.JPEG">
+              <source src="videohaff5.MP4" type="video/mp4">
+            </video>
+            <figcaption>Tiktok Trends</figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT BANNER -->
+    <section class="contact-banner">
+      <div class="container contact-banner-inner">
+
+        <p class="eyebrow">want to know more?</p>
+
+        <h2>
+          Let’s start a <span>conversation.</span>
+        </h2>
+
+        <a class="button button-light" href="contact.html">
+          Get in touch <span aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+
+      <p>© <span id="year"></span> Umi Rasyeeda</p>
+
+      <p>Kuching, Sarawak, Malaysia</p>
+
+      <a href="mailto:haffriqelliya2005@gmail.com">
+        Email me ↗
+      </a>
+
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" type="button" aria-label="Back to top">
+    ↑
+  </button>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div class="lightbox" id="lightbox"
+    role="dialog" aria-modal="true"
+    aria-label="Enlarged gallery image">
+
+    <button class="lightbox-close" id="lightbox-close"
+      type="button" aria-label="Close image">
+      &times;
+    </button>
+
+    <img src="" alt="Enlarged gallery image" id="lightbox-img">
+
+  </div>
+
+  <!-- LIGHTBOX JAVASCRIPT -->
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const closeLightbox = document.getElementById("lightbox-close");
+
+    // Make all gallery images clickable
+    document.querySelectorAll(".gallery-card img").forEach(image => {
+
+      image.addEventListener("click", () => {
+        lightboxImg.src = image.src;
+        lightboxImg.alt = image.alt;
+
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden";
+        closeLightbox.focus();
+      });
+
+    });
+
+    // Close using X button
+    closeLightbox.addEventListener("click", () => {
+      lightbox.classList.remove("active");
+      lightboxImg.src = "";
+      document.body.style.overflow = "";
+    });
+
+    // Close by clicking outside the image
+    lightbox.addEventListener("click", (event) => {
+
+      if (event.target === lightbox) {
+        lightbox.classList.remove("active");
+        lightboxImg.src = "";
+        document.body.style.overflow = "";
+      }
+
+    });
+
+    // Close using ESC key
+    document.addEventListener("keydown", (event) => {
+
+      if (event.key === "Escape" && lightbox.classList.contains("active")) {
+        lightbox.classList.remove("active");
+        lightboxImg.src = "";
+        document.body.style.overflow = "";
+      }
+
+    });
+  </script>
+
+</body>
+</html>
